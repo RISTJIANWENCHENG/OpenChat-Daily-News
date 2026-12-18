@@ -313,7 +313,7 @@ async fn definition(_: HttpRequest) -> HttpResponse {
     )
 }
 async fn execute(req: HttpRequest) -> HttpResponse {
-    http_command_handler::execute(req, &commands(), KEY, env::now()).await
+    http_command_handler::execute(req, &commands(), KEY.trim(), env::now()).await
 }
 fn router() -> HttpRouter {
     HttpRouter::default()

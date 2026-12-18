@@ -11,6 +11,8 @@
 - `canister/src/lib.rs` 使用 OpenChat SDK 和来自 https://oc.app/public-key 的 `openchat.pub` 验证命令。平台轮换公钥后需更新并升级。安装时授予自主发送文本权限。/news 仅对调用者展示，/subscribe 和 /unsubscribe 默认管理员可用。卸载前请退订。
 - 有订阅时每 15 分钟检查首页英文滚动栏。首次读取建立基线。每次最多推送三条，失败保留重试。最多 100 个聊天，每个保留最近 30 条待发新闻，记录最近 512 个链接。高频发布、改版、超过 256 KiB、节点返回内容不一致或长期失败可能漏报。手动 /news 可触发刷新。无订阅时 Controller 可调用 warmup 测试。status 返回机器人 ID、订阅数和最近成功抓取的毫秒时间戳。headlines 返回缓存。监控 cycles，HTTPS outcall 和消息发送均有成本。
 
+命令验签修复：主网返回的 PEM 末尾含额外空行，SDK 解析失败并返回 HTTP 400。现在 execute 在验签前执行 KEY.trim()，保持签名和身份校验。以 PREVIOUS_WASM 指定旧构建运行上述 PocketIC 测试，已验证升级保留绑定、错误签名被拒绝、本地临时密钥签发的频道退订命令成功。测试只在模拟器内存中的副本替换公钥。
+
 PocketIC 已通过安装、命令定义、POST 升级、解析 9 条新闻及升级恢复测试。主网已验证模块哈希、GET /bot_definition 和 warmup 抓取。尚未验证 OpenChat 群内投递。openchat.pub 保留官方响应的原始换行，以便复现构建。
 
 ## Node.js 链下版本

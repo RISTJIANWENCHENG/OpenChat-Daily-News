@@ -1,0 +1,13 @@
+type Header = record { text; text };
+type Request = record { method:text; url:text; headers:vec Header; body:blob; certificate_version:opt nat16 };
+type Response = record { status_code:nat16; headers:vec Header; body:blob; upgrade:opt bool };
+type Outcall = record { status:nat; headers:vec record { name:text; value:text }; body:blob };
+service : () -> {
+ warmup : () -> ();
+ headlines : () -> (text) query;
+ bind_bot : (principal) -> ();
+ status : () -> (opt principal, nat64, nat64) query;
+ http_request : (Request) -> (Response) query;
+ http_request_update : (Request) -> (Response);
+ transform : (record { response:Outcall; context:blob }) -> (Outcall) query;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "daily-news-smoke", "private": true,
+  "dependencies": {
+    "@dfinity/pic": "^0.25.0"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "canisters": {
+    "daily_news": {
+      "type": "custom",
+      "candid": "daily.did",
+      "wasm": "target/wasm32-unknown-unknown/release/daily_news.wasm",
+      "build": "cargo build --locked --target wasm32-unknown-unknown --release"
+    }
+  },
+  "version": 1
+}

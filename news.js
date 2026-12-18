@@ -19,7 +19,7 @@ export async function fetchNews() {
   if (!res.ok) throw Error('News HTTP ' + res.status)
   return parse(await res.text())
 }
-export const format = items => '**Fast News · HashFirstGlobal**\n\n' +
+export const format = items => '**OpenChat-Bot-Daily News · HashFirstGlobal**\n\n' +
   items.map(i => '[' + i.title + '](' + i.url + ')').join('\n\n')
 
 export function store(path) {

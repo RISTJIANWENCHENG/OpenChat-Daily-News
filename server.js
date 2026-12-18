@@ -6,7 +6,7 @@ import {store,fetchNews,format} from './news.js'
 
 const permissions = {message:1}
 const definition = {
-  description:'Fast News brings English headlines from HashFirstGlobal.com to your chat. Use /subscribe to start.',
+  description:'OpenChat-Bot-Daily News brings English headlines from HashFirstGlobal.com to your chat. Use /subscribe to start.',
   autonomous_config:{permissions},
   commands:Object.entries({news:'Show the latest headlines',subscribe:'Start news in this chat',unsubscribe:'Stop news in this chat'})
     .map(([name,description]) => ({name,description,permissions,params:[],direct_messages:false,
@@ -65,10 +65,10 @@ createServer(async (req,res) => {
     let text
     if (name==='subscribe') {
       db.subscribe(scope,claims.bot_api_gateway)
-      text='Fast News enabled. Use /unsubscribe to stop.'
+      text='OpenChat-Bot-Daily News enabled. Use /unsubscribe to stop.'
     } else if (name==='unsubscribe') {
       db.unsubscribe(scope)
-      text='Fast News stopped.'
+      text='OpenChat-Bot-Daily News stopped.'
     } else text=current.length?format(current.slice(0,3)):'Headlines temporarily unavailable.'
     const msg = (await client.createTextMessage(text)).setBlockLevelMarkdown(true)
     reply(200,{message:msg.toResponse()})

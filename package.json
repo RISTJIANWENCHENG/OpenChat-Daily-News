@@ -1,1 +1,1 @@
-{"name":"fast-news","private":true,"type":"module","scripts":{"start":"node server.js","test":"node --test"},"dependencies":{"@open-ic/openchat-botclient-ts":"^1.0.65","cheerio":"^1.2.0"}}
+{"name":"openchat-bot-daily-news","private":true,"type":"module","scripts":{"start":"node server.js","test":"node --test"},"dependencies":{"@open-ic/openchat-botclient-ts":"^1.0.65","cheerio":"^1.2.0"}}
